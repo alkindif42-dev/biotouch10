@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio Touch | أحياء الصف العاشر — مدرسة آمنة بنت الإمام جابر بن زيد</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #061b1f;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(229, 193, 88, 0.08), transparent 45%),
+                 radial-gradient(circle at 85% 85%, rgba(20, 83, 92, 0.25), transparent 50%),
+                 #061b1f;
+      --bg-card: rgba(13, 43, 48, 0.88);
+      --bg-glass: rgba(9, 31, 35, 0.92);
+      --gold: #e5c158;
+      --gold-bright: #f5d77f;
+      --gold-dark: #b38d29;
+      --text-main: #f5f8f8;
+      --text-muted: #9cb7ba;
+      --border-color: rgba(229, 193, 88, 0.24);
+      --accent-teal: #114850;
+      --shadow-card: 0 14px 35px rgba(0, 0, 0, 0.35);
+      --success: #2ecc71;
+      --danger: #ff6b6b;
+    }
+
+    body.light-mode {
+      --bg-main: #f4f7f7;
+      --bg-grad: radial-gradient(circle at 15% 10%, rgba(199, 154, 43, 0.09), transparent 45%),
+                 radial-gradient(circle at 85% 85%, rgba(20, 83, 92, 0.08), transparent 50%),
+                 #f4f7f7;
+      --bg-card: rgba(255, 255, 255, 0.95);
+      --bg-glass: rgba(255, 255, 255, 0.92);
+      --gold: #b8891d;
+      --gold-bright: #d4a42d;
+      --gold-dark: #8e6710;
+      --text-main: #0c272b;
+      --text-muted: #4f6b6f;
+      --border-color: rgba(12, 39, 43, 0.14);
+      --accent-teal: #e6f0f1;
+      --shadow-card: 0 12px 30px rgba(12, 39, 43, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text-main);
+      transition: background 0.35s ease, color 0.35s ease;
+      line-height: 1.75;
+      padding-bottom: 60px;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1.5px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 10px 18px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #061b1f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 12px rgba(229, 193, 88, 0.3);
+    }
+
+    .brand-badge {
+      background: rgba(229, 193, 88, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--border-color);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--text-main);
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(229, 193, 88, 0.1);
+      border-color: var(--border-color);
+      color: var(--gold);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #061b1f;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(229, 193, 88, 0.28);
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      background: rgba(229, 193, 88, 0.08);
+      border: 1px solid var(--border-color);
+      color: var(--gold);
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(229, 193, 88, 0.18);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 26px auto;
+      padding: 0 16px;
+    }
+
+    .hero-banner {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 28px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
+    }
+
+    .hero-banner h1 {
+      color: var(--gold);
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(229, 193, 88, 0.14);
+      color: var(--gold);
+      border: 1px solid var(--border-color);
+      padding: 5px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-top: 14px;
+    }
+
+    .section {
+      display: none;
+      animation: sectionFade 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes sectionFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      color: var(--gold);
+      font-size: 1.22rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-chip {
+      background: rgba(229, 193, 88, 0.12);
+      color: var(--gold);
+      border: 1px solid var(--border-color);
+      padding: 2px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    body.light-mode .feature-box {
+      background: rgba(12, 39, 43, 0.015);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+    }
+
+    .feature-box h3 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .feature-box p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #061b1f;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.86rem;
+      width: 100%;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(229, 193, 88, 0.28);
+    }
+
+    .btn-outline {
+      background: rgba(229, 193, 88, 0.08);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.85rem;
+      width: 100%;
+      transition: 0.2s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(229, 193, 88, 0.18);
+    }
+
+    /* رسومات تشريحية تفاعلية SVG */
+    .diagram-stage {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.18);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 18px;
+      margin-top: 10px;
+    }
+
+    body.light-mode .diagram-stage {
+      background: rgba(12, 39, 43, 0.03);
+    }
+
+    .svg-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .svg-part {
+      cursor: pointer;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .svg-part:hover {
+      opacity: 0.82;
+    }
+
+    .inspector-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .inspector-title {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .blood-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* المختبرات الافتراضية */
+    .vlab-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .vlab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .vlab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .vlab-btn.active, .vlab-btn:hover {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #061b1f;
+      border-color: var(--gold);
+    }
+
+    .pulse-dot {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--danger);
+      margin-left: 8px;
+      animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .sim-box {
+      background: rgba(0, 0, 0, 0.22);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      font-size: 0.92rem;
+    }
+
+    body.light-mode .sim-box {
+      background: #f4f8f8;
+    }
+
+    .flask-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .flask-card {
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .liquid-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-top: 8px;
+    }
+
+    /* الأسئلة التفاعلية والمقالية */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--gold);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: right;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--gold);
+      background: rgba(229, 193, 88, 0.1);
+    }
+
+    .feedback-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      display: none;
+    }
+
+    .essay-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .essay-q {
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px;
+      font-size: 0.86rem;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-color);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background: rgba(229, 193, 88, 0.15);
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .model-answer {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(46, 204, 113, 0.12);
+      border-right: 4px solid var(--success);
+      font-size: 0.9rem;
+    }
+
+    /* بطاقات الإشراف والتصميم */
+    .credits-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #061b1f;
+      font-weight: 900;
+      font-size: 0.84rem;
+      padding: 4px 18px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .person-name {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .person-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .motto {
+      color: var(--gold);
+      font-weight: 800;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .avatar-circle {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      margin: 0 auto 12px;
+      background: var(--accent-teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.3rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .float-top {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-dark));
+      color: #061b1f;
+      border: none;
+      font-weight: 900;
+      font-size: 1.15rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <div class="brand">
+        <div class="brand-logo">🧬</div>
+        <span>Bio Touch</span>
+        <span class="brand-badge">أحياء 10</span>
+      </div>
+
+      <div class="nav-links">
+        <button class="nav-btn active" onclick="showSection('home', this)">الرئيسية</button>
+        <button class="nav-btn" onclick="showSection('library', this)">الكتاب وExploded View</button>
+        <button class="nav-btn" onclick="showSection('lab', this)">المختبرات والاختبارات</button>
+        <button class="nav-btn" onclick="showSection('results', this)">النتائج</button>
+      </div>
+
+      <div class="controls">
+        <button class="ctrl-btn" onclick="toggleTheme()" id="themeBtn">☀ الوضع</button>
+        <button class="ctrl-btn" onclick="toggleSound()" id="soundBtn">🔇 الصوت</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- بانر المدرسة -->
+    <div class="hero-banner">
+      <h1>مدرسة آمنة بنت الإمام جابر بن زيد (9 - 12)</h1>
+      <div class="hero-sub">سلطنة عُمان · محافظة البريمي · منهج كامبريدج لمادة الأحياء (الفصل الدراسي الأول)</div>
+      <div class="hero-pill">✨ منصة تفاعلية للكتاب المدرسي وExploded View والمختبرات الافتراضية</div>
+    </div>
+
+    <!-- الرئيسية -->
+    <div id="home" class="section active">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🌿 مرحباً بكِ في منصة الأحياء الرقمية</div>
+          <span class="tag-chip">الصف العاشر</span>
+        </div>
+        <p style="color:var(--text-muted);">
+          منصة تعليمية مصممة بإخراج بصري حديث لدعم طالبات الصف العاشر بمدرسة آمنة بنت الإمام جابر بن زيد، تجمع بين استكشاف القلب والزهرة تفاعلياً وروابط <strong>Exploded View</strong>، والمختبرات الافتراضية لتجارب المنهج، وبنك أسئلة الاختبارات النهائية مع النماذج الإجابية.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <div class="feature-box">
+          <div>
+            <h3>🧩 الكتاب وExploded View</h3>
+            <p>مستكشف القلب والزهرة التفاعلي، وحدات الكتاب الأربع، وروابط العرض التفصيلي.</p>
+          </div>
+          <button class="btn-gold" onclick="switchTab('library')">استكشاف القسم</button>
+        </div>
+
+        <div class="feature-box">
+          <div>
+            <h3>🔬 المختبرات الافتراضية</h3>
+            <p>محاكاة تفاعلية لنبض القلب، وماء الجير في الشهيق والزفير، وشروط إنبات البذور.</p>
+          </div>
+          <button class="btn-gold" onclick="switchTab('lab')">دخول المختبرات</button>
+        </div>
+
+        <div class="feature-box">
+          <div>
+            <h3>📝 الاختبارات النهائية</h3>
+            <p>أسئلة اختيار من متعدد وأسئلة مقالية وتحليل جداول من الامتحانات النهائية.</p>
+          </div>
+          <button class="btn-outline" onclick="switchTab('lab')">بدء التدريب</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- الكتاب وExploded View -->
+    <div id="library" class="section">
+      <!-- مستكشف تشريحي تفاعلي لقلب الإنسان -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🫀 مستكشف تركيب قلب الإنسان التفاعلي (اضغطي على الحجرة أو الوعاء)</div>
+          <span class="tag-chip">الوحدة الأولى</span>
+        </div>
+        <div class="diagram-stage">
+          <div class="svg-wrap">
+            <svg width="245" height="245" viewBox="0 0 245 245" aria-label="قطاع طولي في قلب الإنسان">
+              <!-- الوريد الأجوف -->
+              <rect x="64" y="25" width="18" height="45" rx="6" fill="#4a77b5" class="svg-part" onclick="inspectHeart('الوريد الأجوف العلوي والسفلي', 'غير مؤكسج (أزرق)', 'يعيد الدم غير المؤكسج من جميع أنحاء الجسم ليصب في الأذين الأيمن.')" />
+              <!-- الشريان الرئوي -->
+              <path d="M104 95 L104 35 Q104 22 86 22" fill="none" stroke="#5b8fd4" stroke-width="15" stroke-linecap="round" class="svg-part" onclick="inspectHeart('الشريان الرئوي', 'غير مؤكسج (أزرق)', 'ينقل الدم غير المؤكسج من البطين الأيمن إلى الرئتين لإعادة أكسجته، ويوجد عند بدايته صمام هلالي.')" />
+              <!-- الشريان الأبهر -->
+              <path d="M135 95 L135 28 Q135 16 158 20" fill="none" stroke="#e05666" stroke-width="16" stroke-linecap="round" class="svg-part" onclick="inspectHeart('الشريان الأبهر (الأورطي)', 'مؤكسج (أحمر)', 'الشريان الرئيسي الذي ينقل الدم المؤكسج بضغط مرتفع من البطين الأيسر إلى جميع أنحاء الجسم.')" />
+              <!-- الأوردة الرئوية -->
+              <rect x="172" y="64" width="42" height="14" rx="5" fill="#e86f7d" class="svg-part" onclick="inspectHeart('الأوردة الرئوية', 'مؤكسج (أحمر)', 'تنقل الدم المؤكسج القادم من الرئتين ليصب في الأذين الأيسر.')" />
+
+              <!-- جسم القلب الخارجي -->
+              <path d="M55 85 C45 145 85 205 125 215 C165 205 198 145 188 85 C182 60 150 55 122 65 C95 55 62 60 55 85 Z" fill="#17383e" stroke="#e5c158" stroke-width="2" />
+
+              <!-- الأذين الأيمن (يسار الصورة) -->
+              <path d="M62 85 C62 68 95 68 112 78 L112 112 L62 112 Z" fill="#4a77b5" class="svg-part" onclick="inspectHeart('الأذين الأيمن', 'غير مؤكسج (أزرق)', 'الحجرة العلوية اليمنى؛ تتلقى الدم غير المؤكسج من الجسم عبر الوريدين الأجوفين وتدفعه إلى البطين الأيمن.')" />
+              <!-- البطين الأيمن (يسار الصورة - جدار أقل سمكاً) -->
+              <path d="M66 118 L114 118 L118 195 C88 185 68 152 66 118 Z" fill="#3a639c" class="svg-part" onclick="inspectHeart('البطين الأيمن', 'غير مؤكسج (أزرق)', 'يضخ الدم غير المؤكسج إلى الرئتين عبر الشريان الرئوي. جداره أقل سمكاً من البطين الأيسر لقرب الرئتين من القلب.')" />
+
+              <!-- الأذين الأيسر (يمين الصورة) -->
+              <path d="M128 78 C145 68 180 68 180 85 L180 112 L128 112 Z" fill="#e05666" class="svg-part" onclick="inspectHeart('الأذين الأيسر', 'مؤكسج (أحمر)', 'الحجرة العلوية اليسرى؛ تتلقى الدم المؤكسج من الرئتين عبر الأوردة الرئوية وتدفعه إلى البطين الأيسر.')" />
+              <!-- البطين الأيسر (يمين الصورة - جدار عضلي أكثر سمكاً) -->
+              <path d="M126 118 L173 118 C170 155 152 186 125 196 Z" fill="#c93b4b" stroke="#f5d77f" stroke-width="2.5" class="svg-part" onclick="inspectHeart('البطين الأيسر', 'مؤكسج (أحمر)', 'يضخ الدم المؤكسج بقوة إلى جميع أنحاء الجسم عبر الشريان الأبهر؛ لذا يتميز بجدار عضلي أكثر سمكاً من البطين الأيمن.')" />
+
+              <!-- الحاجز والصمامات -->
+              <rect x="116" y="75" width="8" height="125" rx="4" fill="#e5c158" class="svg-part" onclick="inspectHeart('الحاجز (Septum)', 'فاصل عضلي', 'يفصل كلياً بين الجانب الأيسر (دم مؤكسج) والجانب الأيمن (دم غير مؤكسج) ليمنع اختلاط الدم.')" />
+              <line x1="72" y1="115" x2="108" y2="115" stroke="#f5d77f" stroke-width="4" stroke-dasharray="6 4" class="svg-part" onclick="inspectHeart('الصمامات الأذين - بطينية', 'صمامات أحادية الاتجاه', 'تسمح بمرور الدم من الأذينين إلى البطينين وتنغلق عند انقباض البطينين لمنع رجوع الدم إلى الأذينين.')" />
+              <line x1="132" y1="115" x2="168" y2="115" stroke="#f5d77f" stroke-width="4" stroke-dasharray="6 4" class="svg-part" onclick="inspectHeart('الصمامات الأذين - بطينية', 'صمامات أحادية الاتجاه', 'تسمح بمرور الدم من الأذينين إلى البطينين وتنغلق عند انقباض البطينين لمنع رجوع الدم إلى الأذينين.')" />
+            </svg>
+          </div>
+          <div class="inspector-panel">
+            <div class="inspector-title" id="heart-part-title">البطين الأيسر (Left Ventricle)</div>
+            <span class="blood-badge" id="heart-blood-type" style="background:rgba(224,86,102,0.2); color:#ff7675;">مؤكسج (أحمر)</span>
+            <p id="heart-part-desc" style="color:var(--text-muted); font-size:0.92rem;">
+              يضخ الدم المؤكسج بقوة إلى جميع أنحاء الجسم عبر الشريان الأبهر؛ لذا يتميز بجدار عضلي أكثر سمكاً من البطين الأيمن. اضغطي على أي جزء في القلب لاستكشافه.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- مستكشف تشريحي تفاعلي للزهرة -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🌸 مستكشف أجزاء الزهرة التفاعلي (اضغطي على جزء من الرسم)</div>
+          <span class="tag-chip">الوحدة الثالثة</span>
+        </div>
+        <div class="diagram-stage">
+          <div class="svg-wrap">
+            <svg width="240" height="230" viewBox="0 0 240 230" aria-label="مخطط الزهرة">
+              <rect x="114" y="165" width="12" height="50" rx="5" fill="#4ea86c" class="svg-part" onclick="inspectFlower('عنق الزهرة والتخت', 'يحمل أجزاء الزهرة ويربطها بالساق، ويمثل قاعدة تستقر عليها السبلات والبتلات والأسدية والكربلة.')" />
+              <ellipse cx="120" cy="166" rx="28" ry="8" fill="#5ec27e" class="svg-part" onclick="inspectFlower('التخت', 'الجزء المتسع في قمة عنق الزهرة الذي ترتكز عليه محيطات الزهرة.')" />
+              <path d="M92 165 Q65 155 55 175 Q78 178 96 168 Z" fill="#3d9159" class="svg-part" onclick="inspectFlower('السبلات (الكأس)', 'الجزء الخارجي الأخضر الذي يحمي الزهرة وهي برعم قبل تفتحها.')" />
+              <path d="M148 165 Q175 155 185 175 Q162 178 144 168 Z" fill="#3d9159" class="svg-part" onclick="inspectFlower('السبلات (الكأس)', 'الجزء الخارجي الأخضر الذي يحمي الزهرة وهي برعم قبل تفتحها.')" />
+              <path d="M105 160 Q45 120 65 55 Q95 75 112 145 Z" fill="#f2799f" class="svg-part" onclick="inspectFlower('البتلات (التويج)', 'أوراق غالباً زاهية اللون تجذب الحشرات لإتمام عملية التلقيح، وقد تحتوي على خطوط مرشدة نحو الرحيق.')" />
+              <path d="M135 160 Q195 120 175 55 Q145 75 128 145 Z" fill="#f2799f" class="svg-part" onclick="inspectFlower('البتلات (التويج)', 'أوراق غالباً زاهية اللون تجذب الحشرات لإتمام عملية التلقيح، وقد تحتوي على خطوط مرشدة نحو الرحيق.')" />
+              <line x1="88" y1="158" x2="78" y2="85" stroke="#e5c158" stroke-width="3.5" class="svg-part" onclick="inspectFlower('الخيط', 'جزء السداة الرفيع الذي يحمل المتك في وضع مناسب لنقل حبوب اللقاح.')" />
+              <ellipse cx="78" cy="80" rx="11" ry="6" transform="rotate(-15 78 80)" fill="#f5d77f" stroke="#b38d29" stroke-width="1.5" class="svg-part" onclick="inspectFlower('المتك', 'الجزء العلوي من السداة الذي تتكون فيه حبوب اللقاح المحتوية على الأمشاج الذكرية.')" />
+              <line x1="152" y1="158" x2="162" y2="85" stroke="#e5c158" stroke-width="3.5" class="svg-part" onclick="inspectFlower('الخيط', 'جزء السداة الرفيع الذي يحمل المتك في وضع مناسب لنقل حبوب اللقاح.')" />
+              <ellipse cx="162" cy="80" rx="11" ry="6" transform="rotate(15 162 80)" fill="#f5d77f" stroke="#b38d29" stroke-width="1.5" class="svg-part" onclick="inspectFlower('المتك', 'الجزء العلوي من السداة الذي تتكون فيه حبوب اللقاح المحتوية على الأمشاج الذكرية.')" />
+              <ellipse cx="120" cy="142" rx="18" ry="22" fill="#8fd175" stroke="#3d9159" stroke-width="2" class="svg-part" onclick="inspectFlower('المبيض والبويضات', 'يقع في قاعدة الكربلة ويضم بداخلها البويضات التي تحتوي على الأمشاج الأنثوية، وبعد الإخصاب يتحول إلى ثمرة وتصبح البويضات بذوراً.')" />
+              <circle cx="115" cy="142" r="4.5" fill="#fff7cc" />
+              <circle cx="125" cy="142" r="4.5" fill="#fff7cc" />
+              <rect x="116.5" y="78" width="7" height="44" rx="3" fill="#7ac25f" class="svg-part" onclick="inspectFlower('القلم', 'الأنبوب الذي يصل بين الميسم في الأعلى والمبيض في الأسفل وتنمو خلاله أنبوبة اللقاح.')" />
+              <ellipse cx="120" cy="75" rx="14" ry="5" fill="#9be07e" stroke="#3d9159" stroke-width="1.5" class="svg-part" onclick="inspectFlower('الميسم', 'الجزء العلوي من الكربلة (غالباً لزج في الأزهار الملقحة بالحشرات) لالتقاط حبوب اللقاح.')" />
+            </svg>
+          </div>
+          <div class="inspector-panel">
+            <div class="inspector-title" id="flower-part-title">الميسم (Stigma)</div>
+            <p id="flower-part-desc" style="color:var(--text-muted); font-size:0.92rem;">
+              الجزء العلوي من الكربلة (غالباً لزج في الأزهار الملقحة بالحشرات) لالتقاط حبوب اللقاح. اضغطي على أي جزء في الرسم لعرض وظيفته.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- روابط Exploded View لأعضاء الجسم والزهرة -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧩 روابط العرض التفصيلي (Exploded View) لأعضاء الجسم والزهرة</div>
+          <span class="tag-chip">روابط خارجية</span>
+        </div>
+        <div class="grid-2">
+          <div class="feature-box">
+            <div>
+              <h3>🫀 القلب والأوعية الدموية (Exploded View)</h3>
+              <p>استعراض تفصيلي لحجرات القلب، الصمامات الأذين-بطينية والهلالية، والشرايين التاجية.</p>
+            </div>
+            <button class="btn-outline" onclick="window.open('https://example.com/exploded-heart', '_blank')">فتح رابط Exploded View للقلب</button>
+          </div>
+
+          <div class="feature-box">
+            <div>
+              <h3>🫁 الجهاز التنفسي والحويصلات (Exploded View)</h3>
+              <p>تفكيك القصبة الهوائية، الشعب والشعيبات الهوائية، وشبكة الشعيرات حول الحويصلة الهوائية.</p>
+            </div>
+            <button class="btn-outline" onclick="window.open('https://example.com/exploded-lungs', '_blank')">فتح رابط Exploded View للجهاز التنفسي</button>
+          </div>
+
+          <div class="feature-box">
+            <div>
+              <h3>🌸 الزهرة وأعضاؤها التكاثرية (Exploded View)</h3>
+              <p>عرض تفصيلي للسبلات، البتلات، الأسدية (المتك والخيط)، والكربلة (الميسم، القلم، المبيض، البويضة).</p>
+            </div>
+            <button class="btn-outline" onclick="window.open('https://example.com/exploded-flower', '_blank')">فتح رابط Exploded View للزهرة</button>
+          </div>
+
+          <div class="feature-box">
+            <div>
+              <h3>👶 الجهاز التناسلي والمشيمة (Exploded View)</h3>
+              <p>استعراض الأعضاء التناسلية، مراحل الإخصاب والانغراس، والمشيمة والحبل السري والكيس الأمنيوني.</p>
+            </div>
+            <button class="btn-outline" onclick="window.open('https://example.com/exploded-reproduction', '_blank')">فتح رابط Exploded View للتكاثر</button>
+          </div>
+
+          <div class="feature-box">
+            <div>
+              <h3>🫧 الحويصلة الهوائية والشعيرات (Exploded View)</h3>
+              <p>استعراض الجدار الرقيق، السطح الرطب، وانتشار الأكسجين وثاني أكسيد الكربون.</p>
+            </div>
+            <button class="btn-outline" onclick="window.open('https://example.com/exploded-alveolus', '_blank')">فتح رابط Exploded View للحويصلة</button>
+          </div>
+
+          <div class="feature-box">
+            <div>
+              <h3>🌱 تركيب البذرة والإنبات (Exploded View)</h3>
+              <p>تفكيك أجزاء البذرة (الجنين، الفلقتين والغذاء المخزن، وغلاف البذرة) ومتابعة شروط الإنبات.</p>
+            </div>
+            <button class="btn-outline" onclick="window.open('https://example.com/exploded-seed', '_blank')">فتح رابط Exploded View للبذرة</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- وحدات الكتاب المدرسي -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📚 وحدات كتاب الطالب — الصف العاشر (الفصل الأول)</div>
+          <span class="tag-chip">4 وحدات</span>
+        </div>
+        <div class="grid-2">
+          <div class="feature-box">
+            <div>
+              <h3>الوحدة الأولى: النقل في الثدييات</h3>
+              <p>الجهاز الدوري المزدوج، تركيب القلب وعمله، مرض القلب التاجي، الأوعية الدموية، ومكونات الدم.</p>
+            </div>
+            <button class="btn-gold" onclick="window.open('https://example.com/unit1', '_blank')">مصادر الوحدة الأولى</button>
+          </div>
+          <div class="feature-box">
+            <div>
+              <h3>الوحدة الثانية: تبادل الغازات</h3>
+              <p>جهاز تبادل الغازات، الحويصلات الهوائية، هواء الشهيق والزفير، الاستجابة للرياضة، وتدخين التبغ.</p>
+            </div>
+            <button class="btn-gold" onclick="window.open('https://example.com/unit2', '_blank')">مصادر الوحدة الثانية</button>
+          </div>
+          <div class="feature-box">
+            <div>
+              <h3>الوحدة الثالثة: التكاثر في النبات</h3>
+              <p>التكاثر اللاجنسي والجنسي، الأمشاج والزيجوت، تركيب الزهرة، التلقيح والإخصاب، وإنبات البذور.</p>
+            </div>
+            <button class="btn-gold" onclick="window.open('https://example.com/unit3', '_blank')">مصادر الوحدة الثالثة</button>
+          </div>
+          <div class="feature-box">
+            <div>
+              <h3>الوحدة الرابعة: التكاثر في الإنسان</h3>
+              <p>الأعضاء التناسلية، الأمشاج والإخصاب، المشيمة والكيس الأمنيوني، دورة الطمث، وفيروس HIV والإيدز.</p>
+            </div>
+            <button class="btn-gold" onclick="window.open('https://example.com/unit4', '_blank')">مصادر الوحدة الرابعة</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- المختبرات الافتراضية والاختبارات النهائية -->
+    <div id="lab" class="section">
+      <!-- المختبر 1 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🔬 المختبر الافتراضي (1): معدل ضربات القلب والنشاط البدني</div>
+          <span class="tag-chip">نشاط 1-2</span>
+        </div>
+        <div class="vlab-box">
+          <div class="vlab-controls">
+            <button class="vlab-btn active" onclick="simPulse('rest', this)">🧘‍♂️ جلوس / راحة</button>
+            <button class="vlab-btn" onclick="simPulse('walk', this)">🚶‍♀️ مشي</button>
+            <button class="vlab-btn" onclick="simPulse('run', this)">🏃‍♀️ ركض / تمرين شاق</button>
+            <button class="vlab-btn" onclick="simPulse('recovery', this)">⏱ بعد التوقف</button>
+          </div>
+          <div class="sim-box" id="pulse-output">
+            <div><span class="pulse-dot" id="pulse-dot"></span><strong>معدل النبض:</strong> <span id="pulse-rate">68 نبضة / دقيقة</span></div>
+            <div style="margin-top:6px; color:var(--text-muted);" id="pulse-desc">في حالة الراحة يكون استهلاك العضلات للأكسجين منخفضاً، فيحافظ القلب على معدل نبض طبيعي.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- المختبر 2 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧪 المختبر الافتراضي (2): ماء الجير والشهيق والزفير</div>
+          <span class="tag-chip">نشاط 2-2</span>
+        </div>
+        <div class="vlab-box">
+          <div class="flask-grid">
+            <div class="flask-card">
+              <div><strong>الأنبوبة (A): هواء الشهيق</strong></div>
+              <div style="font-size:0.84rem; color:var(--text-muted);">نسبة CO₂ ≈ 0.04%</div>
+              <div class="liquid-pill" style="background:rgba(52,152,219,0.18); color:#3498db;">يبقى صافياً</div>
+            </div>
+            <div class="flask-card">
+              <div><strong>الأنبوبة (B): هواء الزفير</strong></div>
+              <div style="font-size:0.84rem; color:var(--text-muted);">نسبة CO₂ ≈ 4%</div>
+              <div class="liquid-pill" style="background:rgba(229,193,88,0.22); color:var(--gold);">يتعكر / أبيض ضبابي</div>
+            </div>
+          </div>
+          <div class="sim-box">
+            <strong>الاستنتاج:</strong> يحتوي هواء الزفير على نسبة أعلى من ثاني أكسيد الكربون الناتج عن التنفس في الخلايا، ولذلك يسبب تعكر ماء الجير.
+          </div>
+        </div>
+      </div>
+
+      <!-- المختبر 3 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🌱 المختبر الافتراضي (3): الظروف البيئية لإنبات البذور</div>
+          <span class="tag-chip">نشاط 3-4</span>
+        </div>
+        <div class="vlab-box">
+          <div class="vlab-controls">
+            <button class="vlab-btn active" onclick="simSeed('A', this)">الأنبوبة (أ): رطب + 25°C + هواء</button>
+            <button class="vlab-btn" onclick="simSeed('B', this)">الأنبوبة (ب): رطب + بارد/ثلاجة</button>
+            <button class="vlab-btn" onclick="simSeed('هـ', this)">الأنبوبة (هـ): جاف + 25°C + هواء</button>
+            <button class="vlab-btn" onclick="simSeed('د', this)">الأنبوبة (د): رطب + ماص للأكسجين</button>
+          </div>
+          <div class="sim-box" id="seed-output">
+            <strong>حالة البذور:</strong> تنبت البذور بنجاح 🌱<br>
+            <span style="color:var(--text-muted);"><strong>السبب:</strong> توفر الماء، ودرجة الحرارة المناسبة، والأكسجين اللازم للتنفس لتحرير الطاقة.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- أسئلة الاختبارات النهائية التفاعلية -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🧪 أسئلة الاختبارات النهائية التفاعلية (اختيار من متعدد)</div>
+          <span class="tag-chip">8 أسئلة</span>
+        </div>
+        <div class="quiz-meta">
+          <span id="q-progress">السؤال 1 من 8</span>
+          <span id="q-unit">الوحدة الأولى</span>
+        </div>
+        <p id="q-text" style="font-weight:800; font-size:1.05rem; margin-bottom:14px;"></p>
+        <div id="q-options"></div>
+        <div id="q-feedback" class="feedback-box"></div>
+        <button class="btn-gold" id="next-q-btn" style="margin-top:12px; display:none;" onclick="nextQuestion()">السؤال التالي ⬅</button>
+      </div>
+
+      <!-- أسئلة مقالية وتحليل بيانات -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">✍️ أسئلة مقالية وتحليل بيانات من الامتحانات النهائية</div>
+          <span class="tag-chip">نماذج إجابة</span>
+        </div>
+
+        <div class="essay-item">
+          <div class="essay-q">1. (الوحدة الأولى) ما أهمية زيادة سمك جدار البطين الأيسر عن جدار البطين الأيمن في قلب الثدييات؟</div>
+          <button class="btn-outline" onclick="toggleAnswer('ans1')">إظهار / إخفاء الإجابة النموذجية</button>
+          <div id="ans1" class="model-answer">
+            لأن البطين الأيسر يضخ الدم المؤكسج بقوة وضغط أعلى إلى جميع أنحاء الجسم عبر الشريان الأبهر، بينما يضخ البطين الأيمن الدم إلى الرئتين القريبتين بضغط أقل.
+          </div>
+        </div>
+
+        <div class="essay-item">
+          <div class="essay-q">2. (الوحدة الثانية - تحليل جدول) يوضح الجدول الآتي نتائج استقصاء قياس معدل التنفس وعمق كل نفس في ثلاث حالات:</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الحالة</th>
+                <th>معدل التنفس (نفس / دقيقة)</th>
+                <th>عمق التنفس (لتر)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>L</td><td>28</td><td>2.0</td></tr>
+              <tr><td>M</td><td>18</td><td>0.5</td></tr>
+              <tr><td>N</td><td>22</td><td>1.4</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:8px;">صف ما حدث في الحالة (L) موضحاً تأثير تركيز ثاني أكسيد الكربون.</p>
+          <button class="btn-outline" onclick="toggleAnswer('ans2')">إظهار / إخفاء الإجابة النموذجية</button>
+          <div id="ans2" class="model-answer">
+            تمثل الحالة (L) بذل تمارين رياضية شاقة؛ حيث يزداد معدل التنفس وعمق التنفس لتزويد العضلات بالأكسجين اللازم لتحرير الطاقة، ويؤدي ارتفاع تركيز ثاني أكسيد الكربون في الدم (وانخفاض الرقم الهيدروجيني pH) إلى تحفيز الدماغ لزيادة معدل وعمق التنفس لطرح ثاني أكسيد الكربون الزائد بسرعة.
+          </div>
+        </div>
+
+        <div class="essay-item">
+          <div class="essay-q">3. (الوحدة الثالثة) اذكر صفتين تميزان الأزهار الملقحة بواسطة الرياح عن الأزهار الملقحة بواسطة الحشرات، واشرح لماذا تُنتج كميات كبيرة جداً من حبوب اللقاح.</div>
+          <button class="btn-outline" onclick="toggleAnswer('ans3')">إظهار / إخفاء الإجابة النموذجية</button>
+          <div id="ans3" class="model-answer">
+            من صفاتها: متوك تتدلى خارج الزهرة، مياسم ريشية كبيرة ومتدلية، بتلات صغيرة أو غير بارزة، ولا توجد غدد رحيقية أو رائحة عطرة. وتنتج كميات كبيرة جداً لأن معظم حبوب اللقاح الخفيفة تتطاير مع الرياح وتُفقد بعيداً عن الأزهار.
+          </div>
+        </div>
+
+        <div class="essay-item">
+          <div class="essay-q">4. (الوحدة الرابعة) رتب مراحل التكوين المبكر للجنين بدءاً من تحرر البويضة حتى استقرارها في الرحم، مع ذكر مكان حدوث الإخصاب والانغراس.</div>
+          <button class="btn-outline" onclick="toggleAnswer('ans4')">إظهار / إخفاء الإجابة النموذجية</button>
+          <div id="ans4" class="model-answer">
+            الترتيب: <strong>الإباضة</strong> (تحرر البويضة من المبيض إلى قناة البيض) ⬅ <strong>الإخصاب</strong> (يحدث عادةً في أعلى قناة البيض باندماج نواة الحيوان المنوي مع نواة البويضة لتكوين الزيجوت) ⬅ انقسام الزيجوت وتكوين الجنين أثناء حركته نحو الرحم ⬅ <strong>الانغراس</strong> (ينغرس الجنين في بطانة الرحم الإسفنجية).
+          </div>
+        </div>
+
+        <div class="essay-item">
+          <div class="essay-q">5. (الوحدة الرابعة - دورة الطمث) اشرح ما يحدث لبطانة الرحم في حال عدم إخصاب البويضة، ولماذا يزداد سمكها قبل الإباضة؟</div>
+          <button class="btn-outline" onclick="toggleAnswer('ans5')">إظهار / إخفاء الإجابة النموذجية</button>
+          <div id="ans5" class="model-answer">
+            يزداد سمك بطانة الرحم وتصبح إسفنجية ومليئة بالأوعية الدموية الدقيقة قبل الإباضة استعداداً لاستقبال الجنين وتزويده بالمواد الغذائية والأكسجين في حال حدوث إخصاب. وإذا لم تُخصب البويضة، تتفسخ البطانة الإسفنجية السميكة وتتلف وتُفقد تدريجياً عبر المهبل فيما يُسمى بالطمث (الحيض) ويستمر عادةً خمسة أيام.
+          </div>
+        </div>
+
+        <div class="essay-item">
+          <div class="essay-q">6. (الوحدة الرابعة - فيروس HIV والإيدز) كيف يضر فيروس HIV بجهاز المناعة، واذكر طريقتين لانتقاله مع طريقة للحد من انتشاره في كل حالة؟</div>
+          <button class="btn-outline" onclick="toggleAnswer('ans6')">إظهار / إخفاء الإجابة النموذجية</button>
+          <div id="ans6" class="model-answer">
+            يصيب فيروس HIV نوعاً من خلايا الدم البيضاء المسؤولة عن مهاجمة مسببات الأمراض ويدمرها ببطء، فينخفض عددها وتفقد قدرتها على محاربة العدوى بفاعلية مما يؤدي إلى الإيدز. من طرق انتقاله: <strong>نقل الدم الملوث</strong> (ويُحدّ منه بفحص الدم قبل نقله وتعقيم الإبر والحقن)، و<strong>من الأم إلى طفلها أثناء الحمل أو الولادة أو الرضاعة</strong> (ويُحدّ منه بمعالجة الحامل بالأدوية المضادة للفيروسات الارتجاعية قبل الحمل وخلاله وتجنب الرضاعة الطبيعية عند التوصية الطبية).
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- النتائج -->
+    <div id="results" class="section">
+      <div class="card" style="text-align:center;">
+        <div class="card-title" style="justify-content:center;">🏆 بطاقة إنجاز الطالبة</div>
+        <p style="color:var(--text-muted);">مجموع النقاط المكتسبة في أسئلة الاختبارات النهائية التفاعلية:</p>
+        <div style="font-size:3.2rem; font-weight:900; color:var(--gold); margin:16px 0;" id="score-display">0 / 8</div>
+        <p id="score-msg" style="font-weight:700; margin-bottom:18px;">ابدئي بحل الأسئلة لتسجيل نتيجتكِ هنا!</p>
+        <button class="btn-gold" style="max-width:260px;" onclick="resetQuiz()">إعادة المحاولة</button>
+      </div>
+    </div>
+
+    <!-- بطاقة مديرة المدرسة -->
+    <div class="credits-card">
+      <div class="role-badge">مديرة المدرسة</div>
+      <div class="person-name">أ/ سامية البلوشي</div>
+      <div class="motto">✦ فريق واحد.. نحو التفوق والتميز ✦</div>
+    </div>
+
+    <!-- بطاقة إعداد وتصميم -->
+    <div class="credits-card">
+      <div class="avatar-circle">👩‍🔬</div>
+      <div class="role-badge">فكرة وإعداد وتصميم</div>
+      <div class="person-name">أ/ خولة بنت مهنا الكندية</div>
+      <div class="person-desc">معلمة مادة الأحياء — مدرسة آمنة بنت الإمام جابر بن زيد</div>
+      <div style="margin-top:14px; color:var(--gold); font-weight:900; font-size:0.92rem;">🇴🇲 رؤية عُمان 2040</div>
+    </div>
+
+    <footer>
+      مبادرة تعليمية مدرسية رقمية لمادة الأحياء — الصف العاشر<br>
+      © 2026 مدرسة آمنة بنت الإمام جابر بن زيد (9-12) · محافظة البريمي
+    </footer>
+  </div>
+
+  <button class="float-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="العودة للأعلى">▲</button>
+
+  <script>
+    let soundEnabled = false;
+    let currentQ = 0;
+    let score = 0;
+
+    function inspectHeart(title, bloodType, desc) {
+      playBeep(580);
+      document.getElementById('heart-part-title').innerText = title;
+      const badge = document.getElementById('heart-blood-type');
+      badge.innerText = bloodType;
+      if (bloodType.includes('مؤكسج') && !bloodType.includes('غير')) {
+        badge.style.background = 'rgba(224, 86, 102, 0.2)';
+        badge.style.color = '#ff7675';
+      } else if (bloodType.includes('غير مؤكسج')) {
+        badge.style.background = 'rgba(74, 119, 181, 0.25)';
+        badge.style.color = '#74b9ff';
+      } else {
+        badge.style.background = 'rgba(229, 193, 88, 0.2)';
+        badge.style.color = 'var(--gold)';
+      }
+      document.getElementById('heart-part-desc').innerText = desc;
+    }
+
+    function inspectFlower(title, desc) {
+      playBeep(580);
+      document.getElementById('flower-part-title').innerText = title;
+      document.getElementById('flower-part-desc').innerText = desc;
+    }
+
+    const pulseData = {
+      rest: {
+        rate: "68 نبضة / دقيقة",
+        speed: "1.1s",
+        desc: "في حالة الراحة يكون استهلاك العضلات للأكسجين منخفضاً، فيحافظ القلب على معدل نبض طبيعي."
+      },
+      walk: {
+        rate: "95 نبضة / دقيقة",
+        speed: "0.75s",
+        desc: "عند المشي يزداد استهلاك العضلات للأكسجين لإنتاج الطاقة، فيرتفع معدل ضربات القلب لتزويدها بالدم بسرعة أكبر."
+      },
+      run: {
+        rate: "150 نبضة / دقيقة",
+        speed: "0.42s",
+        desc: "أثناء الركض يرتفع معدل التنفس في الخلايا ويزداد ثاني أكسيد الكربون في الدم (وينخفض pH)، فيحفز الدماغ العقدة الجيبية الأذينية لزيادة سرعة ضربات القلب."
+      },
+      recovery: {
+        rate: "110 نبضة / دقيقة (في تناقص تدريجي)",
+        speed: "0.65s",
+        desc: "يبقى معدل النبض مرتفعاً لفترة بعد التوقف لتوفير الأكسجين اللازم لتفكيك حمض اللاكتيك والتخلص من حالة عوز الأكسجين."
+      }
+    };
+
+    const seedData = {
+      'A': {
+        status: "تنبت البذور بنجاح 🌱",
+        reason: "تتوفر جميع الظروف اللازمة للإنبات: الماء، ودرجة الحرارة المناسبة (25°C)، والأكسجين."
+      },
+      'B': {
+        status: "لا تنبت البذور ❌",
+        reason: "درجة الحرارة منخفضة جداً (برودة/تجمد)، وهي غير مناسبة لنشاط الإنزيمات والعمليات الحيوية للإنبات."
+      },
+      'هـ': {
+        status: "لا تنبت البذور ❌",
+        reason: "عدم توفر الماء (القطن جاف)، والماء ضروري لبدء التفاعلات الأيضية وتفعيل الإنزيمات في البذرة."
+      },
+      'د': {
+        status: "لا تنبت البذور ❌",
+        reason: "غياب الأكسجين بسبب وجود المادة الماصة للأكسجين، مما يمنع التنفس الخلوي اللازم لإطلاق الطاقة للإنبات."
+      }
+    };
+
+    function simPulse(mode, btn) {
+      playBeep(540);
+      btn.parentElement.querySelectorAll('.vlab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = pulseData[mode];
+      document.getElementById('pulse-rate').innerText = d.rate;
+      document.getElementById('pulse-desc').innerText = d.desc;
+      document.getElementById('pulse-dot').style.animationDuration = d.speed;
+    }
+
+    function simSeed(tube, btn) {
+      playBeep(540);
+      btn.parentElement.querySelectorAll('.vlab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = seedData[tube];
+      document.getElementById('seed-output').innerHTML = `<strong>حالة البذور:</strong> ${d.status}<br><span style="color:var(--text-muted);"><strong>السبب:</strong> ${d.reason}</span>`;
+    }
+
+    const questions = [
+      {
+        unit: "الوحدة الأولى: النقل في الثدييات",
+        q: "1. ما وظيفة الشريان الرئوي في الجهاز الدوري عند الثدييات؟",
+        options: [
+          "نقل دم مؤكسج من القلب إلى الرئتين",
+          "نقل دم غير مؤكسج من القلب إلى الرئتين",
+          "نقل دم مؤكسج من الرئتين إلى القلب",
+          "نقل دم غير مؤكسج من الرئتين إلى القلب"
+        ],
+        correct: 1,
+        exp: "ينقل الشريان الرئوي دماً غير مؤكسج من البطين الأيمن إلى الرئتين لتزويد الدم بالأكسجين."
+      },
+      {
+        unit: "الوحدة الأولى: النقل في الثدييات",
+        q: "2. أي من مكونات الدم التالية يفتقر إلى النواة ويسهم في تجلط الدم عند الجروح؟",
+        options: ["خلايا الدم البيضاء", "الصفائح الدموية", "الخلايا اللمفاوية", "الخلايا البلعمية"],
+        correct: 1,
+        exp: "الصفائح الدموية أجزاء خلوية صغيرة بدون أنوية تساعد على تجلط الدم ومنع النزيف."
+      },
+      {
+        unit: "الوحدة الثانية: تبادل الغازات",
+        q: "3. كم تبلغ نسبة غاز الأكسجين تقريباً في هواء الزفير مقارنة بهواء الشهيق (21%)؟",
+        options: ["0.04%", "4%", "16%", "25%"],
+        correct: 2,
+        exp: "تبلغ نسبة الأكسجين في هواء الزفير 16% لأن جزءاً منه ينتشر إلى الدم وتستخدمه الخلايا في التنفس."
+      },
+      {
+        unit: "الوحدة الثانية: تبادل الغازات",
+        q: "4. أي من مكونات دخان التبغ يرتبط بالهيموجلوبين ويقلل من قدرة الدم على نقل الأكسجين إلى الخلايا؟",
+        options: ["القطران", "أول أكسيد الكربون", "النيكوتين", "المواد المسرطنة"],
+        correct: 1,
+        exp: "يرتبط غاز أول أكسيد الكربون بالهيموجلوبين فيقلل من نقل الأكسجين إلى أنسجة الجسم."
+      },
+      {
+        unit: "الوحدة الثالثة: التكاثر في النبات",
+        q: "5. أين تتكون حبوب اللقاح في الزهرة؟",
+        options: ["الميسم", "المبيض", "المتك", "السبلة"],
+        correct: 2,
+        exp: "تتكون حبوب اللقاح داخل أكياس اللقاح في المتك وهو جزء من السداة."
+      },
+      {
+        unit: "الوحدة الثالثة: التكاثر في النبات",
+        q: "6. إذا احتوت خلية ثنائية المجموعة الكروموسومية في نبات الطماطم على 24 كروموسوماً، فكم كروموسوماً تحتوي البويضة (المشيج الأنثوي)؟",
+        options: ["24 كروموسوماً", "12 كروموسوماً", "48 كروموسوماً", "6 كروموسومات"],
+        correct: 1,
+        exp: "المشيج أحادي المجموعة الكروموسومية (1n) ويحتوي على نصف عدد الكروموسومات، أي 12 كروموسوماً."
+      },
+      {
+        unit: "الوحدة الرابعة: التكاثر في الإنسان",
+        q: "7. أين تحدث عملية الإخصاب في الجهاز التناسلي الأنثوي عند الإنسان عادةً؟",
+        options: ["في الرحم", "في المبيض", "في أعلى قناة البيض (قناة فالوب)", "في المهبل"],
+        correct: 2,
+        exp: "يحدث الإخصاب عادةً في أعلى قناة البيض عندما تندمج نواة الحيوان المنوي مع نواة البويضة."
+      },
+      {
+        unit: "الوحدة الرابعة: التكاثر في الإنسان",
+        q: "8. أي العبارات التالية تصف دور المشيمة بشكل صحيح؟",
+        options: [
+          "تنتج البويضات شهرياً وتفرز السائل الأمنيوني",
+          "تتبادل المواد الغذائية والغازات والفضلات وتشكل حاجزاً يمنع مرور السموم",
+          "تنقبض لدفع الجنين إلى خارج الرحم أثناء الولادة فقط",
+          "تفرز السائل المنوي وتنقل الحيوانات المنوية"
+        ],
+        correct: 1,
+        exp: "تسمح المشيمة بتبادل المواد الغذائية والأكسجين والفضلات بين دم الأم والجنين دون اختلاطهما وتشكل حاجزاً للسموم."
+      }
+    ];
+
+    function playBeep(freq = 520) {
+      if (!soundEnabled) return;
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      osc.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.08);
+    }
+
+    function showSection(id, btn) {
+      playBeep(600);
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function switchTab(id) {
+      const btns = document.querySelectorAll('.nav-btn');
+      const map = { home: 0, library: 1, lab: 2, results: 3 };
+      showSection(id, btns[map[id]]);
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light-mode');
+      const isLight = document.body.classList.contains('light-mode');
+      document.getElementById('themeBtn').innerText = isLight ? '🌙 الوضع' : '☀ الوضع';
+      playBeep(450);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundBtn').innerText = soundEnabled ? '🔊 الصوت' : '🔇 الصوت';
+      if (soundEnabled) playBeep(700);
+    }
+
+    function toggleAnswer(id) {
+      const el = document.getElementById(id);
+      el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+      playBeep(560);
+    }
+
+    function loadQuestion() {
+      const item = questions[currentQ];
+      document.getElementById('q-progress').innerText = `السؤال ${currentQ + 1} من ${questions.length}`;
+      document.getElementById('q-unit').innerText = item.unit;
+      document.getElementById('q-text').innerText = item.q;
+      const optDiv = document.getElementById('q-options');
+      optDiv.innerHTML = '';
+      document.getElementById('q-feedback').style.display = 'none';
+      document.getElementById('next-q-btn').style.display = 'none';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-option';
+        btn.innerText = opt;
+        btn.onclick = () => checkAnswer(idx);
+        optDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(selected) {
+      const item = questions[currentQ];
+      const fb = document.getElementById('q-feedback');
+      const opts = document.querySelectorAll('.quiz-option');
+      opts.forEach(o => o.disabled = true);
+
+      fb.style.display = 'block';
+      if (selected === item.correct) {
+        score++;
+        playBeep(800);
+        fb.style.background = 'rgba(46, 204, 113, 0.18)';
+        fb.style.color = 'var(--success)';
+        fb.innerText = '✔ إجابة صحيحة! ' + item.exp;
+      } else {
+        playBeep(250);
+        fb.style.background = 'rgba(255, 107, 107, 0.18)';
+        fb.style.color = 'var(--danger)';
+        fb.innerText = '✖ إجابة غير صحيحة. ' + item.exp;
+      }
+      updateScoreBoard();
+      document.getElementById('next-q-btn').innerText = currentQ === questions.length - 1 ? 'عرض النتيجة النهائية 🏆' : 'السؤال التالي ⬅';
+      document.getElementById('next-q-btn').style.display = 'block';
+    }
+
+    function nextQuestion() {
+      currentQ++;
+      if (currentQ < questions.length) {
+        loadQuestion();
+      } else {
+        switchTab('results');
+        currentQ = 0;
+        loadQuestion();
+      }
+    }
+
+    function updateScoreBoard() {
+      document.getElementById('score-display').innerText = `${score} / ${questions.length}`;
+      document.getElementById('score-msg').innerText = score === questions.length
+        ? 'ممتاز! حققتِ العلامة الكاملة في أسئلة الاختبارات النهائية 🌟'
+        : 'أداء جيد! راجعي الشروحات وأعيدي المحاولة لرفع درجتكِ.';
+    }
+
+    function resetQuiz() {
+      score = 0;
+      currentQ = 0;
+      updateScoreBoard();
+      loadQuestion();
+      switchTab('lab');
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
